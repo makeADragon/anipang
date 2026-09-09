@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b1b" />
+    <title>LUMEN 7 | 3D Match Puzzle</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Lumen 7 홈">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>LUMEN <b>7</b></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="live-dot"></span>
+          <span>NEON MATCH LAB</span>
+          <span class="meta-divider"></span>
+          <span>3D / 01</span>
+        </div>
+      </header>
+
+      <div class="page-rule" aria-hidden="true"></div>
+
+      <section class="game-layout" aria-label="Lumen 7 퍼즐 게임">
+        <aside class="intro-panel">
+          <div class="eyebrow">A SMALL STORM OF LIGHT</div>
+          <h1>빛을 모아<br /><em>연쇄하세요.</em></h1>
+          <p class="intro-copy">
+            같은 모양의 보석을 가로 또는 세로로 3개 이상 맞추면 터집니다.
+            빈자리는 위에서 내려오는 새로운 빛으로 채워집니다.
+          </p>
+
+          <div class="stat-grid" aria-label="게임 기록">
+            <div class="stat-card stat-card-wide">
+              <span class="stat-label">SCORE</span>
+              <strong id="scoreValue">00000</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">TIME LEFT</span>
+              <strong id="timeValue" class="timer-value">60s</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">HIGH SCORE</span>
+              <strong id="highScoreValue">00000</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">MOVES</span>
+              <strong id="movesValue">00</strong>
+            </div>
+          </div>
+
+          <div class="how-to">
+            <div class="section-label"><span>01</span> HOW TO PLAY</div>
+            <ol>
+              <li><b>교환</b><span>보석을 클릭하고 옆 보석을 클릭하세요.</span></li>
+              <li><b>매칭</b><span>같은 모양 3개 이상을 한 줄로 만드세요.</span></li>
+              <li><b>연쇄</b><span>떨어지는 보석까지 이어지면 보너스!</span></li>
+            </ol>
+          </div>
+
+          <div class="field-tag"><span class="tag-spark"></span> 7 × 7 FIELD / 7 GEM TYPES</div>
+        </aside>
+
+        <section class="stage-panel" aria-label="게임 보드">
+          <div class="stage-header">
+            <div>
+              <div class="section-label"><span>02</span> PLAYFIELD</div>
+              <p id="statusText">READY / SWAP TO MATCH</p>
+            </div>
+            <button id="newGameButton" class="new-game-button" type="button">
+              <span>NEW RUN</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <div id="gameCanvas" class="canvas-wrap">
+            <div class="canvas-corner corner-tl" aria-hidden="true"></div>
+            <div class="canvas-corner corner-br" aria-hidden="true"></div>
+          </div>
+
+          <div class="stage-footer">
+            <div class="helper-message">
+              <span class="helper-pulse" aria-hidden="true"></span>
+              <span id="helperText">보석을 선택한 뒤, 옆 보석과 자리를 바꿔보세요.</span>
+            </div>
+            <div id="comboBadge" class="combo-badge"><span>CHAIN</span><b>x0</b></div>
+          </div>
+
+          <div id="gameOverOverlay" class="game-over-overlay" hidden>
+            <div class="game-over-card">
+              <div class="overlay-kicker"><span>TIME OUT</span><span>60 SEC RUN</span></div>
+              <div class="overlay-orb" aria-hidden="true"></div>
+              <h2>Run complete.</h2>
+              <p>이번 60초 동안 모은 빛의 기록입니다.</p>
+              <div class="final-score-grid">
+                <div>
+                  <span>YOUR SCORE</span>
+                  <strong id="finalScoreValue">00000</strong>
+                </div>
+                <div>
+                  <span>HIGH SCORE</span>
+                  <strong id="finalHighScoreValue">00000</strong>
+                </div>
+              </div>
+              <div id="recordNote" class="record-note" hidden>NEW HIGH SCORE</div>
+              <button id="restartButton" class="restart-button" type="button">
+                <span>RESTART 60 SEC</span>
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="site-footer">
+        <span>DESIGNED FOR SMALL SCREEN JOY</span>
+        <span>DRAG OR CLICK TO SWAP</span>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
